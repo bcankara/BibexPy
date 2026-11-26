@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use BibexPy in your research, please cite the SoftwareX paper below."
+title: "BibexPy"
+abstract: >-
+  Free, open-source Python application that merges and deduplicates Web of Science
+  and Scopus exports, then filters, harmonizes, enriches and exports them for
+  VOSviewer, Biblioshiny/bibliometrix and CiteSpace. Runs locally.
+type: software
+authors:
+  - given-names: Burak Can
+    family-names: Kara
+  - given-names: Alperen
+    family-names: Şahin
+  - given-names: Taşkın
+    family-names: Dirsehan
+    orcid: "https://orcid.org/0000-0002-3599-0951"
+version: "2.4.3"
+date-released: "2026-11-10"
+license: GPL-3.0-or-later
+url: "https://bibexpy.com"
+repository-code: "https://github.com/bcankara/BibexPy"
+keywords:
+  - bibliometrics
+  - scientometrics
+  - Web of Science
+  - Scopus
+  - VOSviewer
+  - Biblioshiny
+  - deduplication
+preferred-citation:
+  type: article
+  title: "BibexPy: Harmonizing the bibliometric symphony of Scopus and Web of Science"
+  authors:
+    - given-names: Burak Can
+      family-names: Kara
+    - given-names: Alperen
+      family-names: Şahin
+    - given-names: Taşkın
+      family-names: Dirsehan
+      orcid: "https://orcid.org/0000-0002-3599-0951"
+  journal: "SoftwareX"
+  volume: 30
+  start: "102098"
+  year: 2025
+  month: 5
+  doi: "10.1016/j.softx.2025.102098"
+  issn: "2352-7110"

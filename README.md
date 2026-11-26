@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>Self-hosted, reproducible bibliometric data preparation for Web of Science &amp; Scopus.</strong>
+  <strong>Merge and deduplicate Web of Science and Scopus exports, then prepare them for VOSviewer, Biblioshiny and CiteSpace — free, open source, runs locally.</strong>
 </p>
 
 <p align="center">
@@ -19,6 +19,7 @@
   🌐 <a href="https://bibexpy.com">bibexpy.com</a> ·
   📚 <a href="https://bibexpy.com/doc">Documentation</a> ·
   📄 <a href="https://doi.org/10.1016/j.softx.2025.102098">Paper (SoftwareX)</a> ·
+  🧭 <a href="https://bibexpy.com/doc/guides/merge-wos-scopus-vosviewer/">Guide: merge WoS + Scopus for VOSviewer</a> ·
   ▶️ <a href="https://www.youtube.com/@BibexPy">YouTube</a>
 </p>
 
