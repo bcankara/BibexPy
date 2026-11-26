@@ -33,12 +33,16 @@ from services.disambiguation.similarity import jaro_winkler, name_initials, norm
 
 
 # ════════════════════════════════════════════════════════════════════════
-#  CONSTANTS — Caputo (2024) field preferences
+#  CONSTANTS — fixed field preferences (Caputo & Kargina 2022; Kasaraneni & Rosaline 2024)
 # ════════════════════════════════════════════════════════════════════════
 
-# Reference: Caputo, A., Pizzi, S., Pellegrini, M. M., & Dabić, M. (2024).
-# Automatic Merging of Scopus and Web of Science Data for Simplified and
-# Effective Bibliometric Analysis. Annals of Data Science, 11(3), 1023–1047.
+# References (verified against Crossref):
+# - Caputo, A., & Kargina, M. (2022). A user-friendly method to merge Scopus and
+#   Web of Science data during bibliometric analysis. Journal of Marketing
+#   Analytics, 10(1), 82–88. https://doi.org/10.1057/s41270-021-00142-7
+# - Kasaraneni, H., & Rosaline, S. (2024). Automatic merging of Scopus and Web of
+#   Science data for simplified and effective bibliometric analysis. Annals of
+#   Data Science, 11(3), 785–802. https://doi.org/10.1007/s40745-022-00438-0
 #
 # These rules are FIXED — they cannot be changed from the UI, for academic
 # reproducibility. Smart Merge v1.0 must produce the same result on each dataset.
@@ -626,7 +630,7 @@ def generate_candidates(
 
 
 # ════════════════════════════════════════════════════════════════════════
-#  PHASE 4 — Field merge with Caputo 2024 preferences
+#  PHASE 4 — Field merge with the fixed field preferences
 # ════════════════════════════════════════════════════════════════════════
 
 def _is_empty(v: Any) -> bool:
@@ -661,7 +665,7 @@ def _union_values(w_val: Any, s_val: Any, sep: str = "; ") -> str:
 
 
 def _apply_preference(field: str, w_val: Any, s_val: Any) -> tuple[Any, str]:
-    """Apply the Caputo 2024 default preference for a field.
+    """Apply the fixed default preference for a field (see FIELD_PREFERENCES).
 
     Returns: (chosen_value, chosen_source) — source in {"wos","scopus","union","cross_fill","empty"}
     """
@@ -1242,7 +1246,7 @@ async def _run_smart_merge(ctx: JobContext, project_id: str, progress: dict[str,
     ctx.progress(0.65)
 
     # 5-7. Field merge + unmatched rows + single DataFrame + UID (in the CPU pool)
-    ctx.log("Field merge (Caputo 2024 defaults)...")
+    ctx.log("Field merge (fixed field preferences)...")
 
     cr_stats: dict[str, int] = {"normalized": 0, "nr_filled": 0}
 
@@ -1551,7 +1555,7 @@ def _merge_accepted_pairs(
     The old behavior only deleted the Scopus row; as a result, for every
     accepted pair the Scopus-preferred fields (AB, AU, AF, C1), the DE/ID union
     and the cross-fills were lost, and no conflict record was ever written.
-    Now the merge stage's own rules (Caputo preferences) are applied: an
+    Now the merge stage's own rules (FIELD_PREFERENCES) are applied: an
     accepted pair produces whatever it would have produced had it been counted
     as a definite match during the merge.
 

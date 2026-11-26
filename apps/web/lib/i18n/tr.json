@@ -477,14 +477,14 @@
     },
     "smart": {
       "title": "Smart Merge",
-      "tagline": "Multi-stage + Caputo 2024",
+      "tagline": "Çok aşamalı + sabit alan tercihleri",
       "summary": "6 aşamalı çok kademeli eşleşme + alan tercih kuralları + audit trail.",
       "speedHint": "orta · ~1-2 dk/1k kayıt",
       "howItWorks": [
         "Faz 1 (Normalize): DOI, başlık, yıl, yazar soyadı, ISSN/PMID/UT kanonik forma indirgenir.",
         "Faz 2 (Blocking): Yıl + ilk yazar soyad-harfi ile bloklara ayrılır; her WoS bloğu aynı harfin yıl −1, yıl ve yıl +1 Scopus bloklarıyla karşılaştırılır, böylece bir yıl farkla dizinlenmiş çift de bulunur (O(n²) → O(n·k)). DOI ya da PMID paylaşan kayıtlar bloktan bağımsız karşılaştırılır.",
         "Faz 3 (Multi-stage eşleşme): Stage 0 negative rules (normalize DOI'ler farklı, PMID ya da ISSN uyuşmuyor → reddet; yalnız dizinleyicinin ayırıcı yazımından kaynaklanan DOI farkı vetoyu kaldırır ama kanıt sayılmaz — çift yine PMID'de, başlık + yıl + yazarda ya da dergi + cilt + sayfada eşleşmek zorundadır) → Stage 1 DOI exact (conf 1.0) → Stage 2 PMID exact (0.99) → Stage 3 Title JW ≥ 0.92 + Yıl±1 + Surname (0.95) → Stage 4 Journal+Volume+Pages (0.90) → Stage 5 Borderline JW ∈ [0.80, 0.92) (manuel onay).",
-        "Faz 4 (Field merge): Caputo 2024 sabit defaults — TC/CR/NR→WoS, AB/AU/AF/C1→Scopus, DE/ID→union, WC/SC→cross-fill.",
+        "Faz 4 (Field merge): sabit varsayılanlar (Caputo & Kargina 2022; Kasaraneni & Rosaline 2024) — TC/CR/NR→WoS, AB/AU/AF/C1→Scopus, DE/ID→union, WC/SC→cross-fill.",
         "Faz 5 (Audit): match_audit.xlsx + conflict_log.xlsx + borderline_queue.xlsx üretilir.",
         "Faz 6 (Borderline review): Manuel onay UI veya opsiyonel LLM kararı."
       ],
@@ -529,9 +529,10 @@
         "Title+Year+Surname için 0.92 katı eşiği bazı duplicate'ları kaçırabilir (borderline kuyruğunda gösterilir)"
       ],
       "citation": {
-        "title": "Caputo, A., Pizzi, S., Pellegrini, M. M., & Dabić, M. (2024)",
-        "journal": "Automatic Merging of Scopus and Web of Science Data — Annals of Data Science, 11(3), 1023–1047.",
+        "title": "Caputo, A., & Kargina, M. (2022)",
+        "journal": "A user-friendly method to merge Scopus and Web of Science data during bibliometric analysis. Journal of Marketing Analytics, 10(1), 82–88.",
         "related": [
+          "Kasaraneni & Rosaline (2024) — Automatic merging of Scopus and Web of Science data. Annals of Data Science, 11(3), 785–802.",
           "Hammerton et al. (2013) — Rule-based deduplication. Database, bat086.",
           "Borissov et al. (2022) — Deduklick. Systematic Reviews, 11, 172.",
           "Winkler (1990) — Jaro-Winkler similarity. ASA Survey Research Methods."
@@ -615,8 +616,8 @@
     "smart": {
       "panelTitle": "Smart Merge — Eşleşme Detayları",
       "matches": "eşleşme",
-      "matchStagesHeader": "Eşleşme aşamaları (Hammerton 2013 + Caputo 2024)",
-      "fieldSourceHeader": "Çakışma kaynak dağılımı (Caputo 2024)",
+      "matchStagesHeader": "Eşleşme aşamaları (Hammerton 2013 + Caputo & Kargina 2022; Kasaraneni & Rosaline 2024)",
+      "fieldSourceHeader": "Çakışma kaynak dağılımı (Caputo & Kargina 2022; Kasaraneni & Rosaline 2024)",
       "fieldSourceNote": "{conflicts} alan çakışması çözüldü",
       "conflicts": "çakışma",
       "borderlinePending": "bekleyen borderline",
@@ -1425,7 +1426,7 @@
       "borderline": "Borderline",
       "pendingTotal": "bekleyen / toplam",
       "output": "Çıktı",
-      "conflictResolution": "Çakışma çözümü ({conflict} alan · Caputo 2024)",
+      "conflictResolution": "Çakışma çözümü ({conflict} alan · Caputo & Kargina 2022; Kasaraneni & Rosaline 2024)",
       "seconds": "sn",
       "filesProduced": "{n} dosya üretildi",
       "dedupShort": "tekil",

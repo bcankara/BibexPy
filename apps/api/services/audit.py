@@ -215,7 +215,7 @@ def _render_smart_merge_md(details: dict, lang: str = "en") -> list[str]:
     # Match stages
     stages = details.get("match_stages") or {}
     if stages:
-        lines.append(f"**{t('smart.stagesHeading')}** _(Hammerton 2013 + Caputo 2024)_:")
+        lines.append(f"**{t('smart.stagesHeading')}** _(Hammerton 2013 + Caputo & Kargina 2022; Kasaraneni & Rosaline 2024)_:")
         lines.append("")
         lines.append(f"| {t('smart.stage')} | {t('smart.matches')} |")
         lines.append("|---|---|")
@@ -223,7 +223,7 @@ def _render_smart_merge_md(details: dict, lang: str = "en") -> list[str]:
             lines.append(f"| {doc_i18n.stage_label(lang, stage)} | {n(count)} |")
         lines.append("")
 
-    # Conflict source distribution (Caputo 2024)
+    # Conflict source distribution (fixed field preferences)
     field_dist = details.get("field_source_distribution") or {}
     if field_dist:
         total = sum(field_dist.values())
